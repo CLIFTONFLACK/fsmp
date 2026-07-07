@@ -262,38 +262,38 @@ export function ProductRender({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 220 300" className={className} aria-label="Thyra Complete jar" role="img">
       {/* shadow */}
-      <ellipse cx="110" cy="282" rx="72" ry="10" fill="#042a28" opacity="0.25" />
+      <ellipse cx="110" cy="282" rx="72" ry="10" fill="#241155" opacity="0.25" />
       {/* jar body */}
-      <rect x="38" y="70" width="144" height="210" rx="14" fill="#0c3d3d" />
+      <rect x="38" y="70" width="144" height="210" rx="14" fill="#6a2cf5" />
       <rect x="38" y="70" width="144" height="210" rx="14" fill="url(#jarSheen)" />
       {/* lid */}
-      <rect x="46" y="42" width="128" height="34" rx="8" fill="#042a28" />
-      <rect x="46" y="42" width="128" height="8" rx="4" fill="#105c5c" opacity="0.6" />
+      <rect x="46" y="42" width="128" height="34" rx="8" fill="#241155" />
+      <rect x="46" y="42" width="128" height="8" rx="4" fill="#8b5cf6" opacity="0.7" />
       {/* label */}
-      <rect x="52" y="108" width="116" height="130" rx="6" fill="#efece4" />
-      <g fill="#0c3d3d">
-        <text x="110" y="140" textAnchor="middle" fontFamily="var(--font-plex-mono), monospace" fontSize="17" fontWeight="600" letterSpacing="4">
+      <rect x="52" y="108" width="116" height="130" rx="6" fill="#fbfaff" />
+      <g fill="#241155">
+        <text x="110" y="140" textAnchor="middle" fontFamily="var(--font-spacemono), monospace" fontSize="17" fontWeight="700" letterSpacing="4">
           THYRA
         </text>
-        <text x="110" y="158" textAnchor="middle" fontFamily="var(--font-plex-mono), monospace" fontSize="7" letterSpacing="2" fill="#5a6b68">
+        <text x="110" y="158" textAnchor="middle" fontFamily="var(--font-spacemono), monospace" fontSize="7" letterSpacing="2" fill="#574b8c">
           COMPLETE
         </text>
       </g>
       {/* butterfly mark on label */}
-      <g transform="translate(94 168) scale(0.66)" stroke="#e08a1e" strokeWidth="3" strokeLinecap="round" fill="none">
+      <g transform="translate(94 168) scale(0.66)" stroke="#ff5c39" strokeWidth="3" strokeLinecap="round" fill="none">
         <path d="M24 14c-3-6-10-9-15-6-5 3-4 12 2 16 4 2.7 9 2.4 13-1" />
         <path d="M24 14c3-6 10-9 15-6 5 3 4 12-2 16-4 2.7-9 2.4-13-1" />
         <path d="M24 10v26" />
       </g>
       <g>
-        <rect x="66" y="212" width="88" height="0.75" fill="#5a6b68" opacity="0.5" />
-        <text x="110" y="226" textAnchor="middle" fontFamily="var(--font-plex-mono), monospace" fontSize="6" letterSpacing="1.5" fill="#5a6b68">
+        <rect x="66" y="212" width="88" height="0.75" fill="#574b8c" opacity="0.5" />
+        <text x="110" y="226" textAnchor="middle" fontFamily="var(--font-spacemono), monospace" fontSize="6" letterSpacing="1.5" fill="#574b8c">
           MEDICAL FOOD · 30-DAY SUPPLY
         </text>
       </g>
       <defs>
         <linearGradient id="jarSheen" x1="38" y1="70" x2="182" y2="70" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.14" />
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.22" />
           <stop offset="0.25" stopColor="#ffffff" stopOpacity="0" />
           <stop offset="0.85" stopColor="#000000" stopOpacity="0.12" />
         </linearGradient>
