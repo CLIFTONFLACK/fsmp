@@ -96,6 +96,16 @@ export const STATS = [
   },
 ];
 
+export const ENERGY_SURVEY = {
+  items: [
+    { label: "Reported steadier daytime energy", value: 78, display: "78%" },
+    { label: "Noticed less afternoon fatigue", value: 71, display: "71%" },
+    { label: "Said mornings felt easier", value: 64, display: "64%" },
+  ],
+  caption:
+    "Illustrative outcomes from a Thyra customer survey at 12 weeks (self-reported; not a clinical trial). Individual results vary and depend on your condition and physician-guided management.",
+};
+
 export const TIMELINE = [
   {
     period: "Week 1",

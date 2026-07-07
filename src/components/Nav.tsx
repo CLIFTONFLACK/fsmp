@@ -57,7 +57,7 @@ export default function Nav() {
               <path d="M9 9V6a3 3 0 0 1 6 0v3" strokeLinecap="round" />
             </svg>
             {qty > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber font-mono text-[10px] font-semibold text-ink">
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-pine font-mono text-[10px] font-semibold text-bone">
                 {qty}
               </span>
             )}

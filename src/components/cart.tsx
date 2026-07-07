@@ -150,7 +150,7 @@ function CartDrawer() {
               </p>
               <button
                 onClick={() => window.alert("Demo storefront — checkout is not wired up yet.")}
-                className="mt-4 w-full cursor-pointer rounded-md bg-amber px-6 py-3.5 font-medium text-ink transition-colors duration-200 hover:bg-amber-dark focus-visible:outline-2 focus-visible:outline-pine"
+                className="mt-4 w-full cursor-pointer rounded-md bg-pine px-6 py-3.5 font-medium text-bone transition-colors duration-200 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-ink"
               >
                 Continue to checkout
               </button>

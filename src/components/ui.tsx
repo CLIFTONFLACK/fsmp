@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
 
 /* ---------- Scroll reveal wrapper ---------- */
 export function Reveal({
@@ -161,7 +161,7 @@ export function Stars({ count, className = "" }: { count: number; className?: st
           fill={i < count ? "currentColor" : "none"}
           stroke="currentColor"
           strokeWidth="1.5"
-          className={i < count ? "text-amber" : "text-ink/25"}
+          className={i < count ? "text-star" : "text-ink/25"}
         >
           <path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6-5.4-2.9L6.6 19.7l1.1-6L3.2 9.4l6.1-.8L12 3Z" strokeLinejoin="round" />
         </svg>
@@ -232,6 +232,105 @@ export function PhotoSlot({
       <p className="eyebrow relative w-full px-4 pb-4 leading-relaxed opacity-70">
         PHOTO · {caption}
       </p>
+    </div>
+  );
+}
+
+/* ---------- Video / rich-media placeholder ---------- */
+export function VideoSlot({
+  title,
+  hook,
+  duration = "0:60",
+  vertical = false,
+  tone = "pine",
+}: {
+  title: string;
+  hook: string;
+  duration?: string;
+  vertical?: boolean;
+  tone?: "pine" | "sun" | "bone";
+}) {
+  const tones = {
+    pine: "bg-pine-deep text-bone",
+    sun: "bg-amber text-ink",
+    bone: "bg-bone-light text-ink",
+  } as const;
+  const playBg = tone === "sun" ? "bg-ink text-amber" : "bg-amber text-ink";
+  return (
+    <div
+      role="img"
+      aria-label={`Video placeholder: ${title} — ${hook}`}
+      className={`group relative flex ${vertical ? "aspect-[9/16]" : "aspect-video"} w-full flex-col justify-end overflow-hidden rounded-2xl ${tones[tone]}`}
+    >
+      {/* subtle motion sheen */}
+      <div className="pointer-events-none absolute inset-0 opacity-40 [background:radial-gradient(600px_240px_at_70%_-10%,rgba(255,210,30,0.35),transparent_60%)]" />
+      {/* play button */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span
+          className={`flex h-16 w-16 items-center justify-center rounded-full ${playBg} shadow-lg transition-transform duration-200 group-hover:scale-110`}
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7L8 5Z" />
+          </svg>
+        </span>
+      </div>
+      {/* duration chip */}
+      <span className="eyebrow absolute right-3 top-3 rounded-md bg-ink/70 px-2 py-1 text-bone">
+        ▶ {duration}
+      </span>
+      {/* caption */}
+      <div className="relative p-5">
+        <p className="eyebrow opacity-70">VIDEO · {title}</p>
+        <p className="display mt-1 text-xl leading-tight">{hook}</p>
+        <p className="eyebrow mt-2 opacity-50">Captioned · autoplays muted</p>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Animated data block (bars grow on scroll) ---------- */
+export function EnergyBars({
+  items,
+  caption,
+}: {
+  items: { label: string; value: number; display: string }[];
+  caption?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.querySelectorAll(".databar").forEach((b) => b.classList.add("is-visible"));
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="rounded-2xl border border-ink/10 bg-white p-6 sm:p-8">
+      <div className="space-y-5">
+        {items.map((it) => (
+          <div key={it.label}>
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-sm font-medium">{it.label}</span>
+              <span className="font-mono text-sm text-pine">{it.display}</span>
+            </div>
+            <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-sage-light">
+              <div
+                className="databar h-full rounded-full bg-gradient-to-r from-pine to-pine-mid"
+                style={{ "--bar-w": `${it.value}%` } as CSSProperties}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+      {caption && <p className="mt-6 text-xs leading-relaxed text-clay">{caption}</p>}
     </div>
   );
 }

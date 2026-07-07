@@ -8,6 +8,8 @@ import {
   PhotoSlot,
   ProductRender,
   ButterflyMark,
+  VideoSlot,
+  EnergyBars,
 } from "@/components/ui";
 import {
   INGREDIENTS,
@@ -18,51 +20,51 @@ import {
   COMPARISON,
   FAQS,
   TICKER_ITEMS,
+  ENERGY_SURVEY,
 } from "@/lib/data";
 
 export default function Home() {
   return (
     <>
-      {/* ---------- HERO ---------- */}
+      {/* ---------- HERO (sun yellow) ---------- */}
       <section
-        className="relative overflow-hidden text-bone"
+        className="relative overflow-hidden text-ink"
         style={{
           background:
-            "radial-gradient(1100px 520px at 82% -12%, rgba(255,92,57,0.42), transparent 62%), radial-gradient(900px 500px at 5% 110%, rgba(61,220,230,0.18), transparent 60%), linear-gradient(158deg, #241155 0%, #35186f 60%, #2a1160 100%)",
+            "radial-gradient(1100px 520px at 82% -10%, rgba(255,255,255,0.6), transparent 60%), radial-gradient(900px 620px at 0% 125%, rgba(255,150,0,0.4), transparent 60%), linear-gradient(160deg, #ffd21e 0%, #ffdd52 55%, #ffc61a 100%)",
         }}
       >
         <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:pb-24 lg:pt-20">
           <div>
-            <p className="eyebrow text-amber">FDA medical food · For the fatigue of hypothyroidism</p>
-            <h1 className="display mt-5 text-4xl sm:text-5xl lg:text-[3.4rem]">
-              Get your energy back.
+            <p className="eyebrow text-pine">For everyone told their labs are &ldquo;normal&rdquo;</p>
+            <h1 className="display mt-5 text-5xl sm:text-6xl lg:text-[4rem]">
+              Tired of being tired?
             </h1>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-bone/80">
-              The bone-deep tiredness. The afternoon crash. The brain fog. Thyra Complete is a
-              physician-supervised medical food that supplies the six nutrients your thyroid needs to
-              power your energy — formulated for the dietary management of hypothyroidism and the
-              fatigue that comes with it.
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-ink/80">
+              The bone-deep exhaustion. The 3pm crash. The brain fog you&apos;ve learned to live
+              with. Thyra Complete is a physician-supervised medical food that feeds the six nutrients
+              your thyroid needs to power your energy — for the dietary management of hypothyroidism.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/product"
-                className="rounded-md bg-amber px-6 py-3.5 font-medium text-ink transition-colors duration-200 hover:bg-amber-dark focus-visible:outline-2 focus-visible:outline-bone"
+                className="rounded-md bg-pine px-6 py-3.5 font-medium text-bone transition-colors duration-200 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-ink"
               >
-                Get started
+                Get your energy back
               </Link>
               <Link
                 href="/science"
-                className="rounded-md border border-bone/30 px-6 py-3.5 font-medium text-bone transition-colors duration-200 hover:border-bone/60 hover:bg-bone/5 focus-visible:outline-2 focus-visible:outline-amber"
+                className="rounded-md border border-ink/25 px-6 py-3.5 font-medium text-ink transition-colors duration-200 hover:border-ink/50 hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-pine"
               >
-                How it works
+                See how it works
               </Link>
             </div>
-            <p className="mt-6 text-sm text-bone/60">
+            <p className="mt-6 text-sm text-ink/60">
               4.8★ from 2,300+ verified reviews · 90-day guarantee
             </p>
           </div>
           <div className="relative">
-            <div className="flex aspect-[4/5] items-center justify-center rounded-lg bg-pine sm:aspect-square lg:aspect-[4/5]">
+            <div className="flex aspect-[4/5] items-center justify-center rounded-2xl bg-pine sm:aspect-square lg:aspect-[4/5]">
               <ButterflyMark className="absolute left-6 top-6 h-10 w-10 text-bone/15" />
               <ProductRender className="h-4/5 drop-shadow-2xl" />
               <p className="eyebrow absolute bottom-4 left-6 text-bone/40">
@@ -79,7 +81,7 @@ export default function Home() {
           {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
             <span key={i} className="eyebrow flex items-center gap-10 whitespace-nowrap text-pine">
               {item}
-              <ButterflyMark className="h-3.5 w-3.5 text-amber" />
+              <ButterflyMark className="h-3.5 w-3.5 text-pine" />
             </span>
           ))}
         </div>
@@ -88,7 +90,7 @@ export default function Home() {
       {/* ---------- MECHANISM: PROBLEM → SOLUTION ---------- */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
         <Reveal>
-          <p className="eyebrow text-clay">Fig A. · Where the tiredness comes from</p>
+          <p className="eyebrow text-clay">Where the tiredness actually comes from</p>
           <h2 className="display mt-4 max-w-2xl text-3xl text-pine sm:text-4xl">
             Your thyroid sets your energy. When it runs short on fuel, so do you.
           </h2>
@@ -112,13 +114,48 @@ export default function Home() {
             },
           ].map((step, i) => (
             <Reveal key={step.n} delay={i * 120}>
-              <div className="h-full rounded-lg border border-ink/10 bg-white p-6">
-                <p className="font-mono text-sm text-amber-dark">{step.n}</p>
+              <div className="h-full rounded-2xl border border-ink/10 bg-white p-6">
+                <p className="font-mono text-sm text-pine">{step.n}</p>
                 <h3 className="display mt-3 text-xl text-pine">{step.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-clay">{step.text}</p>
               </div>
             </Reveal>
           ))}
+        </div>
+
+        {/* Hero explainer video */}
+        <Reveal className="mt-10">
+          <VideoSlot
+            title="How Thyra works"
+            hook="Where your energy actually goes — in 60 seconds."
+            duration="0:58"
+            tone="pine"
+          />
+        </Reveal>
+      </section>
+
+      {/* ---------- ENERGY, TRACKED — animated data + video ---------- */}
+      <section className="bg-pine-deep py-20 text-bone lg:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <Reveal>
+            <p className="eyebrow text-amber">The 3pm crash, by the numbers</p>
+            <h2 className="display mt-4 max-w-2xl text-3xl sm:text-4xl">
+              People don&apos;t just take Thyra. They feel their afternoons change.
+            </h2>
+          </Reveal>
+          <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-2">
+            <Reveal>
+              <EnergyBars items={ENERGY_SURVEY.items} caption={ENERGY_SURVEY.caption} />
+            </Reveal>
+            <Reveal delay={120}>
+              <VideoSlot
+                title="The 3pm crash, explained"
+                hook="Why you hit a wall at 3pm — every single day."
+                duration="0:45"
+                tone="sun"
+              />
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -126,18 +163,18 @@ export default function Home() {
       <section id="ingredients" className="bg-sage-light/60 py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Reveal>
-            <p className="eyebrow text-clay">The formula · Six nutrients, zero blends</p>
+            <p className="eyebrow text-clay">Six nutrients. Zero filler. All on the label.</p>
             <h2 className="display mt-4 max-w-2xl text-3xl text-pine sm:text-4xl">
-              Every dose on the label. Every form from the literature.
+              Every dose earns its place in your energy.
             </h2>
           </Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {INGREDIENTS.map((ing, i) => (
               <Reveal key={ing.name} delay={(i % 3) * 100}>
-                <div className="h-full rounded-lg border border-ink/10 bg-white p-6">
+                <div className="h-full rounded-2xl border border-ink/10 bg-white p-6">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="eyebrow text-pine">{ing.name}</p>
-                    <p className="font-mono text-sm text-amber-dark">{ing.dose}</p>
+                    <p className="font-mono text-sm text-pine">{ing.dose}</p>
                   </div>
                   <p className="mt-1 font-mono text-[11px] text-clay">{ing.form}</p>
                   <p className="mt-3 text-sm leading-relaxed">{ing.role}</p>
@@ -162,7 +199,7 @@ export default function Home() {
       {/* ---------- CLINICAL EVIDENCE BAND ---------- */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
         <Reveal>
-          <p className="eyebrow text-clay">Data &amp; validation</p>
+          <p className="eyebrow text-clay">Proof, not promises</p>
           <h2 className="display mt-4 max-w-2xl text-3xl text-pine sm:text-4xl">
             Built on published research, not marketing claims.
           </h2>
@@ -197,7 +234,7 @@ export default function Home() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {ADVISORS.map((a, i) => (
               <Reveal key={a.name} delay={i * 120}>
-                <div className="h-full rounded-lg border border-bone/15 p-6">
+                <div className="h-full rounded-2xl border border-bone/15 p-6">
                   <div className="flex h-14 w-14 items-center justify-center rounded-full bg-bone/10">
                     <span className="font-mono text-sm text-amber">{a.initials}</span>
                   </div>
@@ -216,15 +253,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- TESTIMONIALS + PRESS ---------- */}
+      {/* ---------- TESTIMONIALS + VIDEO + PRESS ---------- */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
         <Reveal>
-          <p className="eyebrow text-clay">Loved by patients. Trusted by clinicians.</p>
+          <p className="eyebrow text-clay">Real people. Real afternoons.</p>
           <h2 className="display mt-4 max-w-2xl text-3xl text-pine sm:text-4xl">
             2,300+ verified reviews — including the impatient ones.
           </h2>
         </Reveal>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+
+        {/* Video testimonial row (vertical, scroll-stopping) */}
+        <div className="mt-12 grid gap-5 sm:grid-cols-3">
+          {[
+            { title: "Rachel's story", hook: "“I stopped needing a nap by week six.”", duration: "0:38" },
+            { title: "Dr. Ellison, GP", hook: "“Why ‘normal’ labs can still feel exhausted.”", duration: "0:52" },
+            { title: "Dana's 90 days", hook: "“The afternoon wall? Gone.”", duration: "0:31" },
+          ].map((v, i) => (
+            <Reveal key={v.title} delay={i * 110}>
+              <VideoSlot {...v} vertical tone={i === 1 ? "sun" : "pine"} />
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
           {TESTIMONIALS.map((t, i) => (
             <Reveal key={t.name} delay={(i % 2) * 120}>
               <QuoteCard {...t} />
@@ -253,7 +304,7 @@ export default function Home() {
             </h2>
           </Reveal>
           <Reveal className="mt-10">
-            <div className="overflow-x-auto rounded-lg border border-ink/10 bg-white">
+            <div className="overflow-x-auto rounded-2xl border border-ink/10 bg-white">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
                   <tr className="border-b border-ink/10">
@@ -293,15 +344,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- GUARANTEE ---------- */}
+      {/* ---------- GUARANTEE (sun yellow focal block) ---------- */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-        <div className="grid items-center gap-10 rounded-lg bg-pine p-8 text-bone sm:p-12 lg:grid-cols-[1fr_auto]">
+        <div
+          className="grid items-center gap-10 rounded-3xl p-8 text-ink sm:p-12 lg:grid-cols-[1fr_auto]"
+          style={{
+            background:
+              "radial-gradient(600px 300px at 90% 0%, rgba(255,255,255,0.55), transparent 60%), linear-gradient(150deg, #ffd21e, #ffc61a)",
+          }}
+        >
           <Reveal>
-            <p className="eyebrow text-amber">The 90-day guarantee</p>
+            <p className="eyebrow text-pine">The 90-day promise</p>
             <h2 className="display mt-4 text-3xl sm:text-4xl">
               Feel the difference or it&apos;s on us.
             </h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-bone/80">
+            <p className="mt-4 max-w-xl leading-relaxed text-ink/80">
               Thyroid biology moves in 12-week arcs, so our guarantee does too. Take Thyra daily,
               re-test with your physician at three months — if you and your labs aren&apos;t
               convinced, we&apos;ll refund every bottle.
@@ -310,7 +367,7 @@ export default function Home() {
           <Reveal delay={150}>
             <Link
               href="/product"
-              className="inline-block rounded-md bg-amber px-8 py-4 font-medium text-ink transition-colors duration-200 hover:bg-amber-dark focus-visible:outline-2 focus-visible:outline-bone"
+              className="inline-block rounded-md bg-pine px-8 py-4 font-medium text-bone transition-colors duration-200 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-ink"
             >
               Try it risk-free
             </Link>

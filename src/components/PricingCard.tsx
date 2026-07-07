@@ -33,7 +33,7 @@ export default function PricingCard() {
             </div>
             <div className="text-right">
               <p className="font-medium">${PRICES.subscription}/mo</p>
-              <p className="eyebrow text-amber-dark">Save 20%</p>
+              <p className="eyebrow text-pine">Save 20%</p>
             </div>
           </div>
           {plan === "subscription" && (
@@ -105,7 +105,7 @@ export default function PricingCard() {
 
       <button
         onClick={() => addItem(plan)}
-        className="mt-5 w-full cursor-pointer rounded-md bg-amber px-6 py-3.5 font-medium text-ink transition-colors duration-200 hover:bg-amber-dark focus-visible:outline-2 focus-visible:outline-pine"
+        className="mt-5 w-full cursor-pointer rounded-md bg-pine px-6 py-3.5 font-medium text-bone transition-colors duration-200 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-ink"
       >
         Add to cart — ${plan === "subscription" ? `${PRICES.subscription}/mo` : PRICES.oneTime}
       </button>

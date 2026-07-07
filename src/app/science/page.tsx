@@ -64,7 +64,7 @@ export default function SciencePage() {
                       <p className="mt-1 text-xs text-clay">{node.sub}</p>
                     </div>
                     {i < arr.length - 1 && (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="hidden shrink-0 text-amber sm:block">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="hidden shrink-0 text-pine sm:block">
                         <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     )}
@@ -124,9 +124,9 @@ export default function SciencePage() {
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-medium text-pine">
                       {ing.name}
-                      <sup className="ml-1 font-mono text-[10px] text-amber-dark">{i + 1}</sup>
+                      <sup className="ml-1 font-mono text-[10px] text-pine">{i + 1}</sup>
                     </h3>
-                    <span className="font-mono text-sm text-amber-dark">
+                    <span className="font-mono text-sm text-pine">
                       {ing.dose} · {ing.form}
                     </span>
                   </div>
@@ -169,7 +169,7 @@ export default function SciencePage() {
             ].map((item, i) => (
               <Reveal key={item.t} delay={(i % 2) * 100}>
                 <div className="h-full rounded-lg border border-ink/10 bg-white p-6">
-                  <ButterflyMark className="h-7 w-7 text-amber" />
+                  <ButterflyMark className="h-7 w-7 text-pine" />
                   <h3 className="display mt-3 text-xl text-pine">{item.t}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-clay">{item.d}</p>
                 </div>
@@ -223,7 +223,7 @@ export default function SciencePage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 href="/product"
-                className="rounded-md bg-amber px-6 py-3.5 font-medium text-ink transition-colors duration-200 hover:bg-amber-dark focus-visible:outline-2 focus-visible:outline-pine"
+                className="rounded-md bg-pine px-6 py-3.5 font-medium text-bone transition-colors duration-200 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-ink"
               >
                 Get started
               </Link>

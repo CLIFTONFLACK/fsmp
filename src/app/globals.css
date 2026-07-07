@@ -11,9 +11,10 @@
   --color-pine-mid: #8b5cf6;    /* lighter violet */
   --color-sage: #3ddce6;        /* secondary pop — bright cyan */
   --color-sage-light: #d9f7fa;  /* cyan section tints */
-  --color-amber: #ff5c39;       /* CTA accent — vivid coral */
-  --color-amber-dark: #d63a17;  /* coral for text on light / hover */
+  --color-amber: #ffd21e;       /* SUN YELLOW — hero + focal accents */
+  --color-amber-dark: #a87b00;  /* deep sun-gold — rare text on light / fallbacks */
   --color-clay: #574b8c;        /* muted text — soft violet */
+  --color-star: #eaa100;        /* legible gold for rating stars on white */
 
   --font-display: var(--font-bricolage), "Trebuchet MS", sans-serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
@@ -29,7 +30,16 @@ body {
 
 ::selection {
   background-color: var(--color-amber);
-  color: var(--color-bone-light);
+  color: var(--color-ink);
+}
+
+/* Animated data bar — width driven inline via --bar-w, grows on reveal */
+.databar {
+  width: 0;
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.databar.is-visible {
+  width: var(--bar-w);
 }
 
 /* Mono eyebrow — bold "lab specimen" labels with extra punch */

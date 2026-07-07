@@ -8,6 +8,7 @@ import {
   QuoteCard,
   Stars,
   ComplianceStamp,
+  VideoSlot,
 } from "@/components/ui";
 import { STATUTORY, INGREDIENTS, TIMELINE, FAQS, TESTIMONIALS, CERT_BADGES } from "@/lib/data";
 
@@ -115,14 +116,23 @@ export default function ProductPage() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {TIMELINE.map((t, i) => (
             <Reveal key={t.period} delay={i * 110}>
-              <div className="relative h-full rounded-lg border border-ink/10 bg-white p-6">
-                <span className="font-mono text-sm text-amber-dark">{`0${i + 1}`}</span>
+              <div className="relative h-full rounded-2xl border border-ink/10 bg-white p-6">
+                <span className="font-mono text-sm text-pine">{`0${i + 1}`}</span>
                 <p className="display mt-2 text-2xl text-pine">{t.period}</p>
                 <p className="mt-3 text-sm leading-relaxed text-clay">{t.text}</p>
               </div>
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-10">
+          <VideoSlot
+            title="A day on Thyra"
+            hook="One capsule, morning light, and the afternoon that follows."
+            duration="0:40"
+            tone="sun"
+          />
+        </Reveal>
       </section>
 
       {/* ---------- INGREDIENT TRANSPARENCY TABLE ---------- */}
@@ -139,7 +149,7 @@ export default function ProductPage() {
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="font-medium text-pine">{ing.name}</p>
                     <div className="flex items-baseline gap-3">
-                      <span className="font-mono text-sm text-amber-dark">{ing.dose}</span>
+                      <span className="font-mono text-sm text-pine">{ing.dose}</span>
                       <span className="font-mono text-[11px] text-clay">{ing.form}</span>
                     </div>
                   </div>
