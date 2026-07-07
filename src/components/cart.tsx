@@ -18,6 +18,7 @@ type CartState = {
   qty: number;
   hasItem: boolean;
   addItem: (plan: Plan) => void;
+  setPlan: (plan: Plan) => void;
   setQty: (qty: number) => void;
   removeItem: () => void;
   setOpen: (open: boolean) => void;
@@ -46,7 +47,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const removeItem = useCallback(() => setQtyState(0), []);
 
   const value = useMemo(
-    () => ({ open, plan, qty, hasItem: qty > 0, addItem, setQty, removeItem, setOpen }),
+    () => ({ open, plan, qty, hasItem: qty > 0, addItem, setPlan, setQty, removeItem, setOpen }),
     [open, plan, qty, addItem, setQty, removeItem]
   );
 
@@ -115,7 +116,7 @@ function CartDrawer() {
                     <button
                       onClick={() => setQty(qty - 1)}
                       aria-label="Decrease quantity"
-                      className="cursor-pointer px-3 py-1 text-ink/70 transition-colors duration-200 hover:text-ink"
+                      className="flex h-10 w-10 cursor-pointer items-center justify-center text-ink/70 transition-colors duration-200 hover:text-ink"
                     >
                       −
                     </button>
@@ -123,7 +124,7 @@ function CartDrawer() {
                     <button
                       onClick={() => setQty(qty + 1)}
                       aria-label="Increase quantity"
-                      className="cursor-pointer px-3 py-1 text-ink/70 transition-colors duration-200 hover:text-ink"
+                      className="flex h-10 w-10 cursor-pointer items-center justify-center text-ink/70 transition-colors duration-200 hover:text-ink"
                     >
                       +
                     </button>
@@ -150,7 +151,7 @@ function CartDrawer() {
               </p>
               <button
                 onClick={() => window.alert("Demo storefront — checkout is not wired up yet.")}
-                className="mt-4 w-full cursor-pointer rounded-md bg-pine px-6 py-3.5 font-medium text-bone transition-colors duration-200 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-ink"
+                className="mt-4 w-full cursor-pointer rounded-md bg-amber px-6 py-3.5 font-medium text-ink transition-colors duration-200 hover:bg-amber-dark focus-visible:outline-2 focus-visible:outline-pine"
               >
                 Continue to checkout
               </button>

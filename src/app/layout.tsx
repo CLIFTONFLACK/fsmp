@@ -5,6 +5,7 @@ import { CartProvider } from "@/components/cart";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import MobileCtaBar from "@/components/MobileCtaBar";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -38,12 +39,13 @@ export default function RootLayout({
       lang="en"
       className={`${bricolage.variable} ${jakarta.variable} ${spaceMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col pb-20 md:pb-0">
         <CartProvider>
           <AnnouncementBar />
           <Nav />
           <main className="flex-1">{children}</main>
           <Footer />
+          <MobileCtaBar />
         </CartProvider>
       </body>
     </html>

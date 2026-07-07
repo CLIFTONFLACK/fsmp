@@ -28,7 +28,7 @@ export default function ScienceTabs() {
   }, []);
 
   return (
-    <div className="sticky top-[52px] z-30 border-b border-ink/10 bg-bone/95 px-4 backdrop-blur sm:top-[57px]">
+    <div className="border-b border-ink/10 bg-bone px-4">
       <div className="mx-auto flex max-w-4xl gap-1 overflow-x-auto py-2">
         {TABS.map((t) => (
           <a

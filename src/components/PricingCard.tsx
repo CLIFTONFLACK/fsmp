@@ -7,9 +7,8 @@ import { useCart } from "@/components/cart";
 const INTERVALS = ["4 weeks", "6 weeks", "8 weeks"];
 
 export default function PricingCard() {
-  const [plan, setPlan] = useState<"subscription" | "oneTime">("subscription");
   const [interval, setInterval] = useState(INTERVALS[0]);
-  const { addItem } = useCart();
+  const { plan, setPlan, addItem } = useCart();
 
   return (
     <div id="pricing" className="rounded-lg border border-ink/10 bg-white p-5 sm:p-6">
@@ -105,7 +104,7 @@ export default function PricingCard() {
 
       <button
         onClick={() => addItem(plan)}
-        className="mt-5 w-full cursor-pointer rounded-md bg-pine px-6 py-3.5 font-medium text-bone transition-colors duration-200 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-ink"
+        className="mt-5 w-full cursor-pointer rounded-md bg-amber px-6 py-3.5 font-medium text-ink transition-colors duration-200 hover:bg-amber-dark focus-visible:outline-2 focus-visible:outline-pine"
       >
         Add to cart — ${plan === "subscription" ? `${PRICES.subscription}/mo` : PRICES.oneTime}
       </button>

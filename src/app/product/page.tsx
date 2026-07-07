@@ -9,6 +9,7 @@ import {
   Stars,
   ComplianceStamp,
   VideoSlot,
+  PhotoSlot,
 } from "@/components/ui";
 import { STATUTORY, INGREDIENTS, TIMELINE, FAQS, TESTIMONIALS, CERT_BADGES } from "@/lib/data";
 
@@ -210,6 +211,44 @@ export default function ProductPage() {
             Download the guide
           </a>
         </div>
+      </section>
+
+      {/* ---------- ENERGY FOCAL BAND (sun yellow + imagery) ---------- */}
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <Reveal>
+          <div
+            className="overflow-hidden rounded-3xl"
+            style={{
+              background:
+                "radial-gradient(600px 300px at 88% 0%, rgba(255,255,255,0.5), transparent 60%), linear-gradient(150deg, #ffd21e, #ffc61a)",
+            }}
+          >
+            <div className="grid items-center gap-8 p-8 sm:p-12 lg:grid-cols-2">
+              <div>
+                <p className="eyebrow text-pine">Your afternoons, rewritten</p>
+                <h2 className="display mt-3 text-3xl text-ink sm:text-4xl">
+                  Picture 3pm without the crash.
+                </h2>
+                <p className="mt-4 max-w-md leading-relaxed text-ink/80">
+                  No stimulants. No spike and crash. Just your thyroid, properly fed — so your energy
+                  holds from the first coffee to the last email. Start the protocol today and judge it
+                  at your 12-week re-test.
+                </p>
+                <Link
+                  href="#pricing"
+                  className="mt-6 inline-block rounded-md bg-pine px-6 py-3.5 font-medium text-bone transition-colors duration-200 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-ink"
+                >
+                  Get your energy back
+                </Link>
+              </div>
+              <PhotoSlot
+                ratio="aspect-[4/3]"
+                tone="bone"
+                caption="3pm, still going strong — bright, focused, energized at a sunlit desk"
+              />
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* ---------- FAQ ---------- */}

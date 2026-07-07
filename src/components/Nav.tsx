@@ -43,14 +43,14 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <Link
             href="/product"
-            className="hidden rounded-md bg-pine px-4 py-2 text-sm font-medium text-bone transition-colors duration-200 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-amber sm:inline-block"
+            className="hidden rounded-md bg-amber px-4 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:bg-amber-dark focus-visible:outline-2 focus-visible:outline-pine sm:inline-block"
           >
             Get started
           </Link>
           <button
             onClick={() => setOpen(true)}
             aria-label={`Open cart${qty > 0 ? ` (${qty} items)` : ""}`}
-            className="relative cursor-pointer rounded-md p-2 text-ink/80 transition-colors duration-200 hover:text-pine focus-visible:outline-2 focus-visible:outline-pine"
+            className="relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink/80 transition-colors duration-200 hover:text-pine focus-visible:outline-2 focus-visible:outline-pine"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M6 7h12l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H8.7a1.5 1.5 0 0 1-1.5-1.3L6 7Z" />
@@ -66,7 +66,7 @@ export default function Nav() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
-            className="cursor-pointer rounded-md p-2 text-ink/80 transition-colors duration-200 hover:text-pine focus-visible:outline-2 focus-visible:outline-pine md:hidden"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink/80 transition-colors duration-200 hover:text-pine focus-visible:outline-2 focus-visible:outline-pine md:hidden"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               {menuOpen ? (
@@ -87,7 +87,7 @@ export default function Nav() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-1 text-ink/80 transition-colors duration-200 hover:text-pine"
+                className="py-2.5 text-ink/80 transition-colors duration-200 hover:text-pine"
               >
                 {l.label}
               </Link>

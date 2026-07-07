@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ScienceTabs from "@/components/ScienceTabs";
-import { Reveal, ComplianceStamp, ButterflyMark } from "@/components/ui";
+import { Reveal, ComplianceStamp, ButterflyMark, PhotoSlot } from "@/components/ui";
 import { INGREDIENTS, ADVISORS, STATUTORY } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -13,25 +13,22 @@ export const metadata: Metadata = {
 export default function SciencePage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-pine-deep text-bone">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-20">
-          <p className="eyebrow text-amber">The science of Thyra</p>
-          <h1 className="display mt-4 text-4xl sm:text-5xl">
-            Nutrition, designed to the evidence.
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-bone/80">
-            No hype, no proprietary blends. Here is exactly how each nutrient supports thyroid
-            physiology, and the published research behind every dose.
-          </p>
-        </div>
-      </section>
+      {/* ---------- FIXED MASTHEAD: hero + tabs pin under the nav; content scrolls beneath ---------- */}
+      <div className="sticky top-[52px] z-30 sm:top-[57px]">
+        <section className="bg-pine-deep text-bone">
+          <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-7">
+            <p className="eyebrow text-amber">The science of Thyra</p>
+            <h1 className="display mt-2 text-2xl sm:text-3xl lg:text-4xl">
+              Nutrition, designed to the evidence.
+            </h1>
+          </div>
+        </section>
+        <ScienceTabs />
+      </div>
 
-      <ScienceTabs />
-
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-4xl bg-bone px-4 sm:px-6">
         {/* THE BASICS */}
-        <section id="basics" className="scroll-mt-32 py-16 lg:py-20">
+        <section id="basics" className="scroll-mt-52 py-16 lg:py-20">
           <Reveal>
             <p className="eyebrow text-clay">The basics</p>
             <h2 className="display mt-3 text-3xl text-pine sm:text-4xl">
@@ -41,13 +38,13 @@ export default function SciencePage() {
               The thyroid is a small gland with an outsized job: it sets the metabolic tempo of
               every cell. To do that it manufactures two hormones — T4 and its active form T3 —
               through a supply chain of specific micronutrients. When any link is short, the whole
-              line slows.
+              line slows — and your energy slows with it.
             </p>
           </Reveal>
 
           {/* Pathway diagram */}
           <Reveal className="mt-10">
-            <figure className="rounded-lg border border-ink/10 bg-white p-6 sm:p-8">
+            <figure className="rounded-2xl border border-ink/10 bg-white p-6 sm:p-8">
               <p className="eyebrow text-clay">Fig A. · The hormone-synthesis pathway</p>
               <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 {[
@@ -78,35 +75,52 @@ export default function SciencePage() {
               </figcaption>
             </figure>
           </Reveal>
-        </section>
 
-        {/* THE PROBLEM */}
-        <section id="problem" className="scroll-mt-32 border-t border-ink/10 py-16 lg:py-20">
-          <Reveal>
-            <p className="eyebrow text-clay">The problem</p>
-            <h2 className="display mt-3 text-3xl text-pine sm:text-4xl">
-              &ldquo;Normal&rdquo; labs, abnormal life.
-            </h2>
-            <div className="mt-5 space-y-4 text-clay">
-              <p className="max-w-2xl leading-relaxed">
-                Millions live in the grey zone of subclinical hypothyroidism — a TSH that&apos;s
-                creeping up while free T4 still reads &ldquo;in range.&rdquo; Guidelines often
-                counsel watchful waiting, which leaves patients feeling dismissed: tired, cold, foggy,
-                and told nothing is wrong.
-              </p>
-              <p className="max-w-2xl leading-relaxed">
-                Meanwhile, the gland&apos;s nutrient demands rise precisely when it&apos;s under
-                strain. Selenium status, iodine sufficiency, and inositol signaling all shape how
-                well the thyroid copes — and diet alone rarely delivers them at the levels studied in
-                the clinic. This distinctive nutritional requirement is exactly what defines a
-                medical food.
-              </p>
-            </div>
+          <Reveal className="mt-6">
+            <PhotoSlot
+              ratio="aspect-[16/9]"
+              tone="sage"
+              caption="Editorial illustration — the thyroid (butterfly) and its labeled hormone-synthesis pathway"
+            />
           </Reveal>
         </section>
 
+        {/* THE PROBLEM */}
+        <section id="problem" className="scroll-mt-52 border-t border-ink/10 py-16 lg:py-20">
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+            <Reveal>
+              <p className="eyebrow text-clay">The problem</p>
+              <h2 className="display mt-3 text-3xl text-pine sm:text-4xl">
+                &ldquo;Normal&rdquo; labs, exhausted life.
+              </h2>
+              <div className="mt-5 space-y-4 text-clay">
+                <p className="leading-relaxed">
+                  Millions live in the grey zone of subclinical hypothyroidism — a TSH that&apos;s
+                  creeping up while free T4 still reads &ldquo;in range.&rdquo; Guidelines often
+                  counsel watchful waiting, which leaves patients feeling dismissed: exhausted, cold,
+                  foggy, and told nothing is wrong.
+                </p>
+                <p className="leading-relaxed">
+                  Meanwhile, the gland&apos;s nutrient demands rise precisely when it&apos;s under
+                  strain. Selenium status, iodine sufficiency, and inositol signaling all shape how
+                  well the thyroid copes — and diet alone rarely delivers them at the levels studied
+                  in the clinic. That distinctive nutritional requirement is exactly what defines a
+                  medical food.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={120}>
+              <PhotoSlot
+                ratio="aspect-[4/3]"
+                tone="bone"
+                caption="Exhausted woman at her desk in late-afternoon light — dismissed, but not imagining it"
+              />
+            </Reveal>
+          </div>
+        </section>
+
         {/* THE SOLUTION — per-ingredient evidence */}
-        <section id="solution" className="scroll-mt-32 border-t border-ink/10 py-16 lg:py-20">
+        <section id="solution" className="scroll-mt-52 border-t border-ink/10 py-16 lg:py-20">
           <Reveal>
             <p className="eyebrow text-clay">The solution</p>
             <h2 className="display mt-3 text-3xl text-pine sm:text-4xl">
@@ -120,7 +134,7 @@ export default function SciencePage() {
           <div className="mt-10 space-y-4">
             {INGREDIENTS.map((ing, i) => (
               <Reveal key={ing.name} delay={(i % 3) * 80}>
-                <div className="rounded-lg border border-ink/10 bg-white p-6">
+                <div className="rounded-2xl border border-ink/10 bg-white p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-medium text-pine">
                       {ing.name}
@@ -141,14 +155,34 @@ export default function SciencePage() {
         </section>
 
         {/* DATA & VALIDATION */}
-        <section id="data" className="scroll-mt-32 border-t border-ink/10 py-16 lg:py-20">
+        <section id="data" className="scroll-mt-52 border-t border-ink/10 py-16 lg:py-20">
           <Reveal>
             <p className="eyebrow text-clay">Data &amp; validation</p>
             <h2 className="display mt-3 text-3xl text-pine sm:text-4xl">
               Tested for those who test themselves.
             </h2>
           </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+
+          {/* Sun-yellow highlight */}
+          <Reveal className="mt-8">
+            <div
+              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-ink sm:p-8"
+              style={{
+                background:
+                  "radial-gradient(500px 220px at 90% 0%, rgba(255,255,255,0.5), transparent 60%), linear-gradient(150deg, #ffd21e, #ffc61a)",
+              }}
+            >
+              <div>
+                <p className="eyebrow text-pine">Every single batch</p>
+                <p className="display mt-2 text-2xl sm:text-3xl">
+                  4 independent test panels before any bottle ships.
+                </p>
+              </div>
+              <ButterflyMark className="h-12 w-12 text-ink/70" />
+            </div>
+          </Reveal>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {[
               {
                 t: "Every batch, four panels",
@@ -168,7 +202,7 @@ export default function SciencePage() {
               },
             ].map((item, i) => (
               <Reveal key={item.t} delay={(i % 2) * 100}>
-                <div className="h-full rounded-lg border border-ink/10 bg-white p-6">
+                <div className="h-full rounded-2xl border border-ink/10 bg-white p-6">
                   <ButterflyMark className="h-7 w-7 text-pine" />
                   <h3 className="display mt-3 text-xl text-pine">{item.t}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-clay">{item.d}</p>
@@ -187,7 +221,7 @@ export default function SciencePage() {
         </section>
 
         {/* TEAM */}
-        <section id="team" className="scroll-mt-32 border-t border-ink/10 py-16 lg:py-20">
+        <section id="team" className="scroll-mt-52 border-t border-ink/10 py-16 lg:py-20">
           <Reveal>
             <p className="eyebrow text-clay">Team</p>
             <h2 className="display mt-3 text-3xl text-pine sm:text-4xl">
@@ -197,10 +231,12 @@ export default function SciencePage() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {ADVISORS.map((a, i) => (
               <Reveal key={a.name} delay={i * 110}>
-                <div className="h-full rounded-lg border border-ink/10 bg-white p-6">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-pine">
-                    <span className="font-mono text-sm text-bone">{a.initials}</span>
-                  </div>
+                <div className="h-full">
+                  <PhotoSlot
+                    ratio="aspect-square"
+                    tone={i === 1 ? "pine" : "sage"}
+                    caption={`Editorial B&W headshot — ${a.name}`}
+                  />
                   <p className="mt-4 font-medium text-pine">{a.name}</p>
                   <p className="eyebrow mt-1 text-clay">{a.credentials}</p>
                   <p className="mt-3 text-sm leading-relaxed text-clay">{a.bio}</p>
@@ -214,7 +250,7 @@ export default function SciencePage() {
         <section className="border-t border-ink/10 py-16 text-center lg:py-20">
           <Reveal>
             <h2 className="display text-3xl text-pine sm:text-4xl">
-              Ready to manage it properly?
+              Ready to get your energy back?
             </h2>
             <p className="mx-auto mt-4 max-w-lg leading-relaxed text-clay">
               Start Thyra Complete today, and bring your physician the evidence to manage it with
@@ -223,13 +259,13 @@ export default function SciencePage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 href="/product"
-                className="rounded-md bg-pine px-6 py-3.5 font-medium text-bone transition-colors duration-200 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-ink"
+                className="rounded-md bg-amber px-6 py-3.5 font-medium text-ink transition-colors duration-200 hover:bg-amber-dark focus-visible:outline-2 focus-visible:outline-pine"
               >
                 Get started
               </Link>
               <Link
                 href="/#faq"
-                className="rounded-md border border-pine px-6 py-3.5 font-medium text-pine transition-colors duration-200 hover:bg-pine hover:text-bone focus-visible:outline-2 focus-visible:outline-amber"
+                className="rounded-md border border-pine px-6 py-3.5 font-medium text-pine transition-colors duration-200 hover:bg-pine hover:text-bone focus-visible:outline-2 focus-visible:outline-pine"
               >
                 Read the FAQ
               </Link>
