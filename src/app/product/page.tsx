@@ -18,10 +18,10 @@ export const metadata: Metadata = {
 };
 
 const BENEFITS = [
-  "Supplies the six nutrients thyroid hormone synthesis depends on",
+  "Feeds the energy hormones (T4 → active T3) your thyroid runs on",
+  "For the fatigue, brain fog, and afternoon crash of hypothyroidism",
   "Doses and forms matched to published clinical research",
-  "Physiological iodine — never the excess of kelp-based products",
-  "No proprietary blends: every milligram is on the label",
+  "No stimulants, no proprietary blends — every milligram on the label",
 ];
 
 export default function ProductPage() {
@@ -83,14 +83,14 @@ export default function ProductPage() {
           <Reveal>
             <p className="eyebrow text-amber">Fig B. · Inside the formula</p>
             <h2 className="display mt-4 text-3xl sm:text-4xl">
-              From capsule to hormone synthesis.
+              From capsule to cellular energy.
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
-              { step: "Supply", text: "Iodine and tyrosine — the raw material of every T4 molecule." },
-              { step: "Activate", text: "Selenium powers the deiodinases that convert T4 into active T3." },
-              { step: "Signal", text: "Myo-inositol and zinc carry the signal from TSH to receptor." },
+              { step: "Supply", text: "Iodine and tyrosine — the raw material of every energy hormone your thyroid builds." },
+              { step: "Activate", text: "Selenium powers the enzymes that convert T4 into active T3, the driver of cellular energy." },
+              { step: "Sustain", text: "Myo-inositol and zinc keep the signal — and your energy — flowing from TSH to receptor." },
             ].map((m, i) => (
               <Reveal key={m.step} delay={i * 120}>
                 <div className="rounded-lg border border-bone/15 p-5">

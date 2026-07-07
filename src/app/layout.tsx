@@ -25,7 +25,7 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   title: "THYRA — Precision nutrition for your thyroid",
   description:
-    "Thyra Complete is a medical food intended for the dietary management of hypothyroidism. Use under the supervision of a physician or licensed healthcare practitioner.",
+    "For the fatigue of hypothyroidism. Thyra Complete is a physician-supervised medical food that nutritionally supports the energy your thyroid is meant to produce. Use under the supervision of a physician or licensed healthcare practitioner.",
 };
 
 export default function RootLayout({

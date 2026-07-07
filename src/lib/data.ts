@@ -21,7 +21,7 @@ export const INGREDIENTS = [
     name: "Selenium",
     dose: "83 mcg",
     form: "L-selenomethionine",
-    role: "Supplies the cofactor for the deiodinase enzymes that convert T4 to active T3.",
+    role: "Powers the enzymes that convert T4 into active T3 — the hormone that drives your cellular energy.",
     detail:
       "The thyroid is the most selenium-dense tissue in the body. Selenoproteins drive both hormone activation (deiodinases) and antioxidant defense (glutathione peroxidase) inside the gland.",
     citation:
@@ -41,7 +41,7 @@ export const INGREDIENTS = [
     name: "L-Tyrosine",
     dose: "500 mg",
     form: "Free-form amino acid",
-    role: "The amino acid scaffold onto which iodine is attached to build T4 and T3.",
+    role: "The building block of the energy hormones T4 and T3 — the scaffold iodine attaches to.",
     detail:
       "Thyroglobulin tyrosine residues are iodinated to form thyroid hormone. Adequate tyrosine availability supports the substrate side of hormone synthesis.",
     citation:
@@ -51,7 +51,7 @@ export const INGREDIENTS = [
     name: "Zinc",
     dose: "8 mg",
     form: "Zinc bisglycinate",
-    role: "Required for T3 receptor binding and for the enzymes of hormone conversion.",
+    role: "Keeps active T3 — and the energy it delivers — in supply, via conversion enzymes and T3 receptors.",
     detail:
       "Zinc participates in deiodinase activity and in the structure of the nuclear T3 receptor. Deficiency is associated with reduced T3 and impaired conversion.",
     citation:
@@ -99,19 +99,19 @@ export const STATS = [
 export const TIMELINE = [
   {
     period: "Week 1",
-    text: "Your first daily dose. Nutrient repletion begins — selenium and iodine reach the gland within days.",
+    text: "Your first daily dose. Nutrient repletion begins — selenium and iodine reach the gland within days. Don't expect fireworks yet.",
   },
   {
     period: "Month 1",
-    text: "Steady-state levels of all six nutrients. The substrate side of hormone synthesis is fully supplied.",
+    text: "All six nutrients at steady state. Your thyroid's energy machinery is fully supplied; many notice the afternoon crash softening first.",
   },
   {
     period: "Month 3",
-    text: "The horizon used in published myo-inositol + selenium studies. The right moment to re-test TSH with your physician.",
+    text: "The horizon used in the published studies — and the right moment to re-test TSH and take stock of your energy with your physician.",
   },
   {
     period: "Month 6",
-    text: "Ongoing dietary management. Continue under your physician's supervision with routine lab work.",
+    text: "Ongoing dietary management. Steady energy, maintained — continue under your physician's supervision with routine lab work.",
   },
 ];
 
@@ -183,6 +183,10 @@ export const COMPARISON = {
 };
 
 export const FAQS = [
+  {
+    q: "Will this help with my fatigue?",
+    a: "Fatigue is the hallmark of hypothyroidism because the thyroid governs how much energy your cells produce. Thyra Complete is a medical food for the dietary management of that condition: it supplies — at studied doses — the nutrients your thyroid needs to build and activate its energy hormones. It isn't a stimulant and it doesn't 'treat tiredness' like a drug; it supports the underlying nutrition, which is why we ask you to judge it over a 12-week lab re-test with your physician rather than by day one.",
+  },
   {
     q: "Is this a supplement or a drug?",
     a: "Neither — it's a medical food. That's a distinct FDA category: a food formulated for the dietary management of a disease with distinctive nutritional requirements, used under physician supervision. Unlike a supplement, we can and must be specific about the condition it manages. Unlike a drug, it doesn't treat disease — it supplies the nutrients your thyroid physiology depends on.",

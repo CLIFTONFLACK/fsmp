@@ -24,17 +24,24 @@ export default function Home() {
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="bg-pine-deep text-bone">
+      <section
+        className="relative overflow-hidden text-bone"
+        style={{
+          background:
+            "radial-gradient(1100px 520px at 82% -12%, rgba(255,92,57,0.42), transparent 62%), radial-gradient(900px 500px at 5% 110%, rgba(61,220,230,0.18), transparent 60%), linear-gradient(158deg, #241155 0%, #35186f 60%, #2a1160 100%)",
+        }}
+      >
         <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:pb-24 lg:pt-20">
           <div>
-            <p className="eyebrow text-amber">FDA medical food · Physician supervised</p>
+            <p className="eyebrow text-amber">FDA medical food · For the fatigue of hypothyroidism</p>
             <h1 className="display mt-5 text-4xl sm:text-5xl lg:text-[3.4rem]">
-              Precision nutrition for your thyroid.
+              Get your energy back.
             </h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-bone/80">
-              Thyra Complete is a physician-supervised medical food for the dietary management of
-              hypothyroidism — six nutrients your thyroid depends on, at the doses the research
-              actually used.
+              The bone-deep tiredness. The afternoon crash. The brain fog. Thyra Complete is a
+              physician-supervised medical food that supplies the six nutrients your thyroid needs to
+              power your energy — formulated for the dietary management of hypothyroidism and the
+              fatigue that comes with it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -59,7 +66,7 @@ export default function Home() {
               <ButterflyMark className="absolute left-6 top-6 h-10 w-10 text-bone/15" />
               <ProductRender className="h-4/5 drop-shadow-2xl" />
               <p className="eyebrow absolute bottom-4 left-6 text-bone/40">
-                PHOTO · Replace with studio packshot on deep-green field, hard key light
+                PHOTO · Person striding into bright morning light, full of energy — warm sunrise glow
               </p>
             </div>
           </div>
@@ -81,27 +88,27 @@ export default function Home() {
       {/* ---------- MECHANISM: PROBLEM → SOLUTION ---------- */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
         <Reveal>
-          <p className="eyebrow text-clay">Fig A. · How Thyra works</p>
+          <p className="eyebrow text-clay">Fig A. · Where the tiredness comes from</p>
           <h2 className="display mt-4 max-w-2xl text-3xl text-pine sm:text-4xl">
-            Your thyroid runs on specific nutrients. Modern diets fall short of them.
+            Your thyroid sets your energy. When it runs short on fuel, so do you.
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
             {
               n: "01",
-              title: "The gland has requirements",
-              text: "Every molecule of thyroid hormone is built from iodine and tyrosine, activated by selenium-dependent enzymes, and read by zinc-dependent receptors.",
+              title: "The thyroid is your metabolic engine",
+              text: "It builds T4 and active T3 — the hormones that tell every cell how much energy to make. That job runs on iodine, tyrosine, selenium, and zinc.",
             },
             {
               n: "02",
-              title: "Hypothyroidism raises the bar",
-              text: "In hypothyroidism — including subclinical — the demand for these nutrients becomes distinctive. Diet alone rarely supplies them at studied levels.",
+              title: "Hypothyroidism drains the tank",
+              text: "When the gland underperforms, cellular energy production dips — and you feel it as fatigue, brain fog, and the 3pm crash. Diet alone rarely supplies these nutrients at studied levels.",
             },
             {
               n: "03",
-              title: "Thyra supplies them, precisely",
-              text: "Six nutrients at the exact doses and forms used in published research, taken daily and managed with your physician through 12-week lab re-tests.",
+              title: "Thyra refuels it, precisely",
+              text: "Six nutrients at the exact doses and forms used in published research — feeding your thyroid's energy machinery, managed with your physician through 12-week lab re-tests.",
             },
           ].map((step, i) => (
             <Reveal key={step.n} delay={i * 120}>
@@ -330,9 +337,9 @@ export default function Home() {
       {/* ---------- LIFESTYLE PHOTO BAND ---------- */}
       <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-3">
-          <PhotoSlot caption="Woman reviewing lab results with physician, warm clinic light" tone="sage" />
-          <PhotoSlot caption="Morning kitchen ritual — two capsules beside coffee and daylight" tone="bone" />
-          <PhotoSlot caption="Macro of capsule contents on deep-green seamless" tone="pine" />
+          <PhotoSlot caption="Woman waking up energized, throwing back the curtains to morning sun" tone="sage" />
+          <PhotoSlot caption="Full-of-energy midday — cycling / power-walking outdoors, motion and light" tone="bone" />
+          <PhotoSlot caption="Still going at 3pm — focused and bright at a desk, no afternoon crash" tone="pine" />
         </div>
       </section>
     </>

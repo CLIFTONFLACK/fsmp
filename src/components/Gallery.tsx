@@ -32,7 +32,7 @@ export default function Gallery() {
           <PhotoSlot
             ratio="aspect-square"
             tone="bone"
-            caption="Morning-ritual lifestyle: jar beside water glass and lab report on kitchen counter, soft daylight"
+            caption="Energized morning ritual: taking Thyra, then heading out into the day full of life"
           />
         )}
         {active === 3 && (
