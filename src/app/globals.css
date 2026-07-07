@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bone: #efece4;
+  --color-bone-light: #f6f4ee;
+  --color-ink: #14201d;
+  --color-pine: #0c3d3d;
+  --color-pine-deep: #042a28;
+  --color-pine-mid: #105c5c;
+  --color-sage: #ccceb7;
+  --color-sage-light: #e2e3d4;
+  --color-amber: #e08a1e;
+  --color-amber-dark: #c47512;
+  --color-clay: #5a6b68;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+body {
+  background-color: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-pine);
+  color: var(--color-bone);
+}
+
+/* Mono eyebrow — the "lab specimen" label system */
+.eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* Serif display headlines, sentence case */
+.display {
+  font-family: var(--font-display);
+  font-weight: 480;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Trust ticker marquee */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ticker-track {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
